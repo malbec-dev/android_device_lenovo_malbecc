@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+     Local manifest for malbecc (Lenovo TB376FC, PRC) on crDroid 13 (Android 17).
+     Vanilla build: install GApps (e.g. NikGapps) separately from recovery if desired.
+-->
+<manifest>
+    <remote name="riaqn" fetch="https://github.com/riaqn" />
+    <remote name="tank0412" fetch="https://github.com/tank0412" />
+
+    <project path="device/lenovo/malbecc"
+             name="android_device_lenovo_malbecc"
+             remote="riaqn"
+             revision="crDroid-17.0" />
+
+    <project path="device/lenovo/malbec"
+             name="android_device_lenovo_malbec"
+             remote="tank0412"
+             revision="crDroid-17.0" />
+
+    <project path="device/lenovo/malbec-kernel"
+             name="android_device_lenovo_malbec-kernel"
+             remote="tank0412"
+             revision="crDroid-17.0" />
+
+    <project path="vendor/lenovo/malbec"
+             name="proprietary_vendor_lenovo_malbec"
+             remote="tank0412"
+             revision="crDroid-17.0" />
+</manifest>
