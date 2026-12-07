@@ -1,0 +1,6 @@
+[
+  {
+    "repository": "crdroidandroid/android_device_lenovo_malbec",
+    "target_path": "device/lenovo/malbec"
+  }
+]

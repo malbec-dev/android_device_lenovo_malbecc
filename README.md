@@ -21,6 +21,10 @@ Because crDroid delivers one self-contained OTA zip per `ro.crdroid.device` code
 - Builds **vanilla** (without bundling MindTheGapps in the ROM image); flash a compatible Android 17 GApps package (such as crDroid's NikGapps) from recovery if Google apps are needed.
 - Keeps `TB390FU_EEA`'s Google-certified `BuildFingerprint` (`TB376FC_PRC` is not on Google's certified device list) while setting `PRODUCT_MODEL := TB376FC` and `DeviceName=TB376FC`.
 
+## Kernel (Prebuilt Google GKI 2.0)
+
+`malbecc` shares the unmodified Google GKI 2.0 kernel (`6.6.87-android15-8-gc2569c3b141c-ab13768703-4k`, `android15-6.6`, KMI gen 8, 4 KB pages, `ci.android.com` build `ab13768703`), stock `dtbo`, and stock loadable kernel modules from [`android_device_lenovo_malbec-kernel`](https://github.com/malbec-dev/android_device_lenovo_malbec-kernel). Nothing is built from custom kernel source; all hardware support arrives as loadable modules (see `android_device_lenovo_malbec-kernel/README.md` for module provenance).
+
 ## `dtbs/` provenance
 
 The 19 DTBs under `dtbs/` (`8,235,675` bytes total) are extracted verbatim from the stock `TB376FC` `vendor_boot_a.img` (`TB376FC_CN_OPEN_USER_Q00012.1_A16_ZUXOS_2.0.10.288_ST_260521`):
@@ -45,6 +49,8 @@ Combined with `DeviceName=TB376FC` (`ro.product.device=TB376FC`), recovery refus
 Factory `TB376FC` units commonly ship with critical firmware partitions only populated on slot `_a` (leaving slot `_b` zeroed). Before switching to or relying on A/B OTA updates on slot `_b`, ensure the inactive slot's firmware partitions are populated from the active slot (e.g. via a LineageOS/crDroid `copy-partitions` package or verified slot copy).
 
 ## Building
+
+`malbecc.xml` pins all four `malbec-dev` repositories to the `17.0` branch for local-manifest builds. For official crDroid builds, `crdroid.dependencies` references `crdroidandroid/android_device_lenovo_malbec` (`target_path: device/lenovo/malbec`), which pulls the shared kernel and vendor repositories recursively via `roomservice.py`.
 
 Copy the local manifest into your crDroid 13 (`17.0`) tree and sync:
 
